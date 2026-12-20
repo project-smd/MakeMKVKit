@@ -11,7 +11,7 @@ jobs:
     name: Licence headers
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # Pure git and shell, so this gate needs no Swift toolchain and answers in seconds. A missing
       # header is not a build error and nothing else in the toolchain looks, so without this the
       # omission is silent.
@@ -22,7 +22,7 @@ jobs:
     name: Tests
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # The fixture tests are the whole point of the parser target, and they need no MakeMKV, no
       # drive and no network — the corpus test skips itself unless pointed at a TheDiscDb clone.
       - name: swift test
@@ -32,7 +32,7 @@ jobs:
     name: SwiftLint 0.63.2
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # The same SwiftLint, and the same `.swiftlint.yml`, as swift-wire's gate. Lint reads source
       # alone, so it runs on Linux although the package does not build there.
       - name: Install SwiftLint
@@ -47,7 +47,7 @@ jobs:
     name: swift-format
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # The formatter is the one in the toolchain .swift-version names. Formatting reads source
       # alone, so like lint it runs on Linux.
       - uses: swift-wire/setup-swift@v1
@@ -65,7 +65,7 @@ jobs:
     # pairs with that image's SDK.
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: swift-wire/setup-swift@v1
       - name: Run tests with coverage
         run: swift test --enable-code-coverage --xunit-output test-results.xml
@@ -88,14 +88,14 @@ jobs:
             -ignore-filename-regex=".build|Tests" \
             > coverage.lcov
       - name: Upload coverage
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.lcov
           fail_ci_if_error: true
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload test results
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         if: always()
         with:
           files: test-results.xml
